@@ -13,14 +13,38 @@
 #include "Fixed.hpp"
 #include <iostream>
 
-Fixed::Fixed ()
+Fixed::Fixed() : fixed_point(0)
 {
 	std::cout << "Default constructor called" << std::endl;
-	fixed_point = 0;
 }
 
-Fixed::Fixed (Fixed const &original)
+Fixed::Fixed(Fixed const &original)
 {
 	std::cout << "Copy constructor called" << std::endl;
 	*this = original;
+}
+
+Fixed &Fixed::operator=(Fixed const &other)
+{
+	std::cout << "Copy assignment operator called" << std::endl;
+	if (this != &other)
+		this->fixed_point = other.getRawBits();
+	return (*this);
+}
+
+Fixed::~Fixed()
+{
+	std::cout << "Destructor called" << std::endl;
+}
+
+int	Fixed::getRawBits(void) const
+{
+	std::cout << "getRawBits member function called" << std::endl;
+	return (this->fixed_point);
+}
+
+void	Fixed::setRawBits(int const raw)
+{
+	std::cout << "setRawBits member function called" << std::endl;
+	this->fixed_point = raw;
 }

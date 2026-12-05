@@ -16,12 +16,17 @@
 class	Fixed
 {
 	private:
-		int		fixed_point;
+		int					fixed_point;
 		static int const	fractional_bits = 8;
-	
+
 	public:
 		Fixed();
-		Fixed (Fixed const &number);
+		Fixed(Fixed const &original);
+		Fixed &operator=(Fixed const &other);
+		~Fixed();
+
+		int		getRawBits(void) const;
+		void	setRawBits(int const raw);
 };
 
 #endif
